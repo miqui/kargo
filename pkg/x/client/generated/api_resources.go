@@ -346,7 +346,7 @@ func (a *ResourcesAPIService) UpdateResourceExecute(r ApiUpdateResourceRequest) 
 	}
 
 	if r.upsert != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "upsert", r.upsert, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "upsert", r.upsert, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{"text/plain"}

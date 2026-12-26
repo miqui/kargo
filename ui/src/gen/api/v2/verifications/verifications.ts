@@ -196,15 +196,16 @@ export function useGetAnalysisRun<
   return withQueryKey(query, queryOptions.queryKey);
 }
 
-export type getAnalysisRunLogsResponse200 = {
-  data: string;
-  status: 200;
+export type getAnalysisRunLogsResponseDefault = {
+  data: unknown;
+  status: number;
 };
 
-export type getAnalysisRunLogsResponseSuccess = getAnalysisRunLogsResponse200 & {
+export type getAnalysisRunLogsResponseError = getAnalysisRunLogsResponseDefault & {
   headers: Headers;
 };
-export type getAnalysisRunLogsResponse = getAnalysisRunLogsResponseSuccess;
+
+export type getAnalysisRunLogsResponse = getAnalysisRunLogsResponseError;
 
 export const getGetAnalysisRunLogsUrl = (
   project: string,

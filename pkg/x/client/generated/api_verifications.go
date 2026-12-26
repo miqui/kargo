@@ -538,10 +538,10 @@ func (a *VerificationsAPIService) GetAnalysisRunLogsExecute(r ApiGetAnalysisRunL
 	localVarFormParams := url.Values{}
 
 	if r.metricName != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "metricName", r.metricName, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "metricName", r.metricName, "form", "")
 	}
 	if r.containerName != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "containerName", r.containerName, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "containerName", r.containerName, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
