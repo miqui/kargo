@@ -4,7 +4,7 @@ set -euo pipefail
 
 # upgrade-openapi-spec.sh
 #
-# Converts swagger.json, in place, from Swagger 2.0 to OpenAPI 3.2.
+# Converts swagger.json, in place, from Swagger 2.0 to OpenAPI 3.1.
 #
 # Stable releases of swag only emit Swagger 2.0, so `make codegen-openapi` runs
 # this as the last step of producing the spec. It is not a general-purpose
@@ -44,18 +44,34 @@ trap 'rm -f "${TMP_FILE}"' EXIT
       ({}; .[$n] = $in[$n]);
 
   # Schemas need two changes. Definitions have moved, and OpenAPI 3.1 replaced
-  # the "byte" format with the JSON Schema contentEncoding keyword.
-  def convert_schema:
-    walk(
-      if type == "object" then
-        (if (.["$ref"]? | type) == "string"
-         then .["$ref"] |= sub("^#/definitions/"; "#/components/schemas/")
-         else . end) |
-        (if .type? == "string" and .format? == "byte"
-         then del(.format) | .contentEncoding = "base64"
-         else . end)
-      else . end
-    );
+  # the "byte" format with the JSON Schema contentEncoding keyword. The other
+  # keywords allowed here mean the same in both versions.
+  def convert_schema($where):
+    only(
+      ["$ref", "additionalProperties", "allOf", "default", "description",
+       "enum", "format", "items", "maxItems", "maxLength", "maximum",
+       "minItems", "minLength", "minimum", "pattern", "properties",
+       "readOnly", "required", "title", "type", "uniqueItems",
+       "x-enum-varnames"];
+      "\($where) schema"
+    ) |
+    (if has("$ref")
+     then .["$ref"] |= sub("^#/definitions/"; "#/components/schemas/")
+     else . end) |
+    (if .type == "string" and .format == "byte"
+     then del(.format) | .contentEncoding = "base64"
+     else . end) |
+    (if has("properties")
+     then .properties |= with_entries(
+       .key as $name | .value |= convert_schema("\($where).\($name)")
+     )
+     else . end) |
+    (if has("allOf")
+     then .allOf |= map(convert_schema($where)) else . end) |
+    (if has("items")
+     then .items |= convert_schema($where) else . end) |
+    (if (.additionalProperties | type) == "object"
+     then .additionalProperties |= convert_schema($where) else . end);
 
   # Swagger 2.0 joins array values with commas by default. OpenAPI 3 repeats
   # the key by default, so "explode" is always written out.
@@ -80,7 +96,7 @@ trap 'rm -f "${TMP_FILE}"' EXIT
     else . end |
     pick_keys(["name", "in", "description", "required"])
       + convert_collection_format($where)
-      + {schema: (pick_keys($schema_keys) | convert_schema)};
+      + {schema: (pick_keys($schema_keys) | convert_schema($where))};
 
   # The Swagger 2.0 name of a body has no OpenAPI 3 equivalent. It is not part
   # of the wire format, but client generators name arguments after it.
@@ -91,24 +107,9 @@ trap 'rm -f "${TMP_FILE}"' EXIT
     if ($media_types | length) == 0
     then error("\($where): no @Accept annotation")
     else . end |
-    (.schema | convert_schema) as $schema |
+    (.schema | convert_schema($where)) as $schema |
     pick_keys(["description", "required"])
       + {content: ($media_types | map({(.): {schema: $schema}}) | add)};
-
-  # A stream of server-sent events is described one event at a time, using
-  # itemSchema. "schema" would describe the stream as a whole.
-  def convert_media_type($schema):
-    if . == "text/event-stream" then
-      if $schema != {type: "string"}
-      then error("cannot convert an event stream that is not of type string")
-      else
-        {itemSchema: {
-          type: "object",
-          properties: {data: {type: "string"}},
-          required: ["data"]
-        }}
-      end
-    else {schema: $schema} end;
 
   def convert_response($op; $media_types):
     only(["description", "schema"]; "\($op) response") |
@@ -117,9 +118,9 @@ trap 'rm -f "${TMP_FILE}"' EXIT
       if ($media_types | length) == 0
       then error("\($op) response: no @Produce annotation")
       else . end |
-      (.schema | convert_schema) as $schema |
+      (.schema | convert_schema("\($op) response")) as $schema |
       {content: (
-        $media_types | map({(.): convert_media_type($schema)}) | add
+        $media_types | map({(.): {schema: $schema}}) | add
       )}
     else {} end;
 
@@ -160,7 +161,7 @@ trap 'rm -f "${TMP_FILE}"' EXIT
     "spec"
   ) |
   {
-    openapi: "3.2.0",
+    openapi: "3.1.0",
     info,
     servers: [{url: (.basePath // "/")}],
     paths: (
@@ -173,7 +174,11 @@ trap 'rm -f "${TMP_FILE}"' EXIT
       )
     ),
     components: {
-      schemas: (.definitions | convert_schema),
+      schemas: (
+        .definitions | with_entries(
+          .key as $name | .value |= convert_schema($name)
+        )
+      ),
       securitySchemes: (
         .securityDefinitions | map_values(
           if .type == "apiKey" then .
@@ -197,4 +202,4 @@ trap 'rm -f "${TMP_FILE}"' EXIT
 
 mv "$TMP_FILE" "$SPEC_FILE"
 
-echo "Converted spec to OpenAPI 3.2."
+echo "Converted spec to OpenAPI 3.1."

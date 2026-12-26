@@ -40,12 +40,12 @@ trap 'rm -rf "${WORK_DIR}"' EXIT
 # carry several tags. The duplicate request types do not compile. Tags are
 # grouping metadata only; removing them changes no schema semantics.
 #
-# Quirk 2: the generator cannot parse OpenAPI 3.2. As of 7.29.0, it mistakes it
-# for Swagger 2.0. The derived spec is therefore OpenAPI 3.0, which needs these
+# Quirk 2: the generator produces a different API from OpenAPI 3.1 than from
+# earlier versions. Map fields, for example, are no longer pointers. To keep the
+# API of our client stable, the derived spec is OpenAPI 3.0, which needs these
 # changes:
 #
 # - contentEncoding: base64 is written as format: byte.
-# - An event stream, described by itemSchema in 3.2, is a plain string.
 # - Typeless schemas become objects. The generator treats typeless schemas and
 #   objects differently, and only the type mapping described under quirk 3
 #   produces a usable `any` field.
@@ -61,7 +61,6 @@ trap 'rm -rf "${WORK_DIR}"' EXIT
   .components.schemas |= map_values(type_untyped) |
   walk(
     if type != "object" then .
-    elif has("itemSchema") then {schema: {type: "string"}}
     elif .contentEncoding? == "base64" then
       del(.contentEncoding) | .format = "byte"
     else

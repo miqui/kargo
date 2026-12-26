@@ -5,7 +5,7 @@ set -euo pipefail
 # fix-swagger-spec.sh
 #
 # Post-processes the Swagger 2.0 spec that swag emits. upgrade-openapi-spec.sh
-# converts the result to OpenAPI 3.2 afterward. This script will:
+# converts the result to OpenAPI 3.1 afterward. This script will:
 #
 # 1. Rename verbose definition keys (derived from full Go package paths) to
 #    short, ergonomic names and update all $ref pointers accordingly. This
