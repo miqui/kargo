@@ -1422,7 +1422,7 @@ func (a *RbacAPIService) ListProjectAPITokensExecute(r ApiListProjectAPITokensRe
 	localVarFormParams := url.Values{}
 
 	if r.role != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "role", r.role, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "role", r.role, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -1664,7 +1664,7 @@ func (a *RbacAPIService) ListSystemAPITokensExecute(r ApiListSystemAPITokensRequ
 	localVarFormParams := url.Values{}
 
 	if r.role != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "role", r.role, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "role", r.role, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

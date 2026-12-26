@@ -32,21 +32,51 @@ fi
 WORK_DIR="$(mktemp -d)"
 trap 'rm -rf "${WORK_DIR}"' EXIT
 
-# --- Step 1: drop all but the first tag from each operation -------------------
+# --- Step 1: derive a spec the generator can read -----------------------------
+#
+# swagger.json itself is never modified.
 #
 # Quirk 1: the generator emits one API file per tag, duplicating operations that
 # carry several tags. The duplicate request types do not compile. Tags are
 # grouping metadata only; removing them changes no schema semantics.
-# swagger.json itself is never modified.
+#
+# Quirk 2: the generator produces a different API from OpenAPI 3.1 than from
+# earlier versions. Map fields, for example, are no longer pointers. To keep the
+# API of our client stable, the derived spec is OpenAPI 3.0, which needs these
+# changes:
+#
+# - contentEncoding: base64 is written as format: byte.
+# - Typeless schemas become objects. The generator treats typeless schemas and
+#   objects differently, and only the type mapping described under quirk 3
+#   produces a usable `any` field.
 "$JQ" '
+  def type_untyped:
+    if has("type") or has("$ref") or has("allOf")
+    then . else .type = "object" end;
+
   .paths |= map_values(map_values(
     if (type == "object" and .tags?) then .tags |= [.[0]] else . end
-  ))
+  )) |
+  .openapi = "3.0.3" |
+  .components.schemas |= map_values(type_untyped) |
+  walk(
+    if type != "object" then .
+    elif .contentEncoding? == "base64" then
+      del(.contentEncoding) | .format = "byte"
+    else
+      (if (.properties? | type) == "object"
+       then .properties |= map_values(type_untyped) else . end) |
+      reduce ("items", "additionalProperties", "schema") as $key (.;
+        if (.[$key]? | type) == "object"
+        then .[$key] |= type_untyped else . end
+      )
+    end
+  )
 ' "${REPO_ROOT}/swagger.json" > "${WORK_DIR}/swagger-go-gen.json"
 
 # --- Step 2: generate ---------------------------------------------------------
 #
-# Quirk 2 (the type mapping): some fields hold arbitrary JSON and are correctly
+# Quirk 3 (the type mapping): some fields hold arbitrary JSON and are correctly
 # typeless in the spec, but the generator infers `object` for them and would
 # emit map[string]interface{} -- which rejects the arrays and scalars those
 # fields really carry in some cases (e.g. Health.output is an array on the

@@ -318,7 +318,7 @@ func (a *CoreAPIService) ApproveFreightExecute(r ApiApproveFreightRequest) (*htt
 		return nil, reportError("stage is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "stage", r.stage, "", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "stage", r.stage, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3894,7 +3894,7 @@ func (a *CoreAPIService) GetTargetStatusSummaryExecute(r ApiGetTargetStatusSumma
 	localVarFormParams := url.Values{}
 
 	if r.stage != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "stage", r.stage, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "stage", r.stage, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -4519,19 +4519,19 @@ func (a *CoreAPIService) ListProjectsExecute(r ApiListProjectsRequest) (*ListPro
 	localVarFormParams := url.Values{}
 
 	if r.mine != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "mine", r.mine, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "mine", r.mine, "form", "")
 	}
 	if r.filter != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "filter", r.filter, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filter", r.filter, "form", "")
 	}
 	if r.uid != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "uid", r.uid, "form", "csv")
 	}
 	if r.pageSize != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
 	}
 	if r.page != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -4704,22 +4704,22 @@ func (a *CoreAPIService) ListPromotionRolloutsExecute(r ApiListPromotionRollouts
 	localVarFormParams := url.Values{}
 
 	if r.stage != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "stage", r.stage, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "stage", r.stage, "form", "")
 	}
 	if r.freight != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "freight", r.freight, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "freight", r.freight, "form", "")
 	}
 	if r.latest != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "latest", r.latest, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "latest", r.latest, "form", "")
 	}
 	if r.after != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "after", r.after, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "after", r.after, "form", "")
 	}
 	if r.continue_ != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "continue", r.continue_, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "continue", r.continue_, "form", "")
 	}
 	if r.limit != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -4965,7 +4965,7 @@ func (a *CoreAPIService) ListPromotionsExecute(r ApiListPromotionsRequest) (*Pro
 	localVarFormParams := url.Values{}
 
 	if r.stage != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "stage", r.stage, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "stage", r.stage, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -5473,13 +5473,13 @@ func (a *CoreAPIService) ListTargetPromotionsExecute(r ApiListTargetPromotionsRe
 	localVarFormParams := url.Values{}
 
 	if r.stage != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "stage", r.stage, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "stage", r.stage, "form", "")
 	}
 	if r.continue_ != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "continue", r.continue_, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "continue", r.continue_, "form", "")
 	}
 	if r.limit != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -5655,7 +5655,7 @@ func (a *CoreAPIService) ListTargetStatusesExecute(r ApiListTargetStatusesReques
 	localVarFormParams := url.Values{}
 
 	if r.stage != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "stage", r.stage, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "stage", r.stage, "form", "")
 	}
 	if r.state != nil {
 		t := *r.state
@@ -5669,10 +5669,10 @@ func (a *CoreAPIService) ListTargetStatusesExecute(r ApiListTargetStatusesReques
 		}
 	}
 	if r.continue_ != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "continue", r.continue_, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "continue", r.continue_, "form", "")
 	}
 	if r.limit != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -5808,10 +5808,10 @@ func (a *CoreAPIService) ListTargetsExecute(r ApiListTargetsRequest) (*TargetLis
 	localVarFormParams := url.Values{}
 
 	if r.stage != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "stage", r.stage, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "stage", r.stage, "form", "")
 	}
 	if r.labelSelector != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "labelSelector", r.labelSelector, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "labelSelector", r.labelSelector, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -6060,7 +6060,7 @@ func (a *CoreAPIService) PatchFreightAliasExecute(r ApiPatchFreightAliasRequest)
 		return nil, reportError("newAlias is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "newAlias", r.newAlias, "", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "newAlias", r.newAlias, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6893,22 +6893,22 @@ func (a *CoreAPIService) QueryFreightsRestExecute(r ApiQueryFreightsRestRequest)
 	localVarFormParams := url.Values{}
 
 	if r.stage != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "stage", r.stage, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "stage", r.stage, "form", "")
 	}
 	if r.origins != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "origins", r.origins, "form", "csv")
 	}
 	if r.group != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "group", r.group, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "group", r.group, "form", "")
 	}
 	if r.groupBy != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "groupBy", r.groupBy, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "groupBy", r.groupBy, "form", "")
 	}
 	if r.orderBy != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "orderBy", r.orderBy, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "orderBy", r.orderBy, "form", "")
 	}
 	if r.reverse != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "reverse", r.reverse, "", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "reverse", r.reverse, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

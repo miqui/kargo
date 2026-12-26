@@ -4,8 +4,9 @@
  * Array-valued query parameters must be sent as repeated keys
  * (`?freightOrigins=a&freightOrigins=b`), which is what the Kargo API expects.
  *
- * swagger.json declares these parameters as `collectionFormat: csv` because
- * that is swag's default, not because the server parses comma-joined values.
+ * swagger.json declares these parameters as `explode: false` (comma-joined)
+ * because that is swag's default, not because the server parses comma-joined
+ * values.
  * Orval honors the spec, so without this serializer an array would be sent as
  * a single comma-joined value, and -- worse -- an *empty* array would be sent
  * as an empty value (`?freightOrigins=`), which the server reads as a filter
